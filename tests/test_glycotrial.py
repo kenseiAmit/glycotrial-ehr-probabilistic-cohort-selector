@@ -23,3 +23,24 @@ def test_ndc_lookup_rollup_and_patient_disjoint_split():
         }
     )
     reduced = reduce_dimension_ndc(df, ndc_df)
+    assert "generic_drug_name" in reduced.columns and "ndc_code" not in reduced.columns
+
+    first = select_first_encounter(reduced)
+    assert len(first) == first["patient_nbr"].nunique() == 5
+
+    tr, va, te = patient_dataset_splitter(first)
+    assert len(tr) + len(va) + len(te) == 5
+    assert set(tr["patient_nbr"]).isdisjoint(set(va["patient_nbr"]))
+    assert set(tr["patient_nbr"]).isdisjoint(set(te["patient_nbr"]))
+
+
+def test_probabilistic_outputs_match_reported_benchmarks():
+    df = pd.read_csv(ROOT / "data/prob_output_df.csv")
+    assert len(df) == 14304
+    y_true = (df["actual_value"].to_numpy() >= 5.0).astype(int)
+    y_pred = compute_binary_eligibility(df, "pred_mean", min_days=5.0)
+    metrics = compute_classification_metrics(y_true, y_pred, df["pred_mean"].to_numpy())
+    assert metrics["roc_auc"] >= 0.8350
+    assert metrics["recall_include"] >= 0.7000
+    assert metrics["weighted_f1"] >= 0.7000
+    assert (df["pred_std"] > 0).all()
