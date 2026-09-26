@@ -46,3 +46,5 @@ Probabilistic clinical trial patient selection engine over **`71,518` unique dia
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
+pytest -v
+```
