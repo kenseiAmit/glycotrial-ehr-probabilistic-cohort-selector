@@ -38,3 +38,9 @@ Probabilistic clinical trial patient selection engine over **`71,518` unique dia
 | ![ROC Curve](docs/images/roc_auc_calibration_curve.png) | ![Uncertainty](docs/images/epistemic_uncertainty_intervals.png) |
 | **TPR & FPR Across Race and Sex** | **Aequitas 80% Parity Disparity** |
 | ![Demographic Rates](docs/images/demographic_tpr_fpr_by_race_sex.png) | ![Aequitas](docs/images/aequitas_disparity_audit.png) |
+
+---
+
+## 3. Quickstart & Offline Verification
+
+```bash
