@@ -18,3 +18,15 @@
 
 Probabilistic clinical trial patient selection engine over **`71,518` unique diabetic EHR encounters**, combining zero-leakage patient-disjoint partitioning, NDC-to-generic drug rollup, **TensorFlow Probability** variational uncertainty regression (`pred_mean ± 1.96 * pred_std`), and **Aequitas** demographic parity auditing across `race` and `gender`.
 
+---
+
+## 1. Held-Out Test Set Benchmarks (`N = 14,304` Patients)
+
+| Evaluation Metric | Score | Clinical Role |
+| :--- | :---: | :--- |
+| **ROC-AUC (Continuous `pred_mean`)** | **`0.8408`** | Ranking patients by expected hospitalization duration (`>= 5` days) |
+| **Include Class Recall (`>= 5` days)** | **`79.00%`** | Capturing eligible diabetes trial candidates without under-enrollment |
+| **Include Class Precision / F1** | `62.92%` / `0.7005` | Controlling screening cost per enrolled patient |
+| **Weighted F1 Score** | **`0.7549`** | Balanced binary inclusion performance (`0.7590` binary AUC) |
+
+---
