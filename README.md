@@ -30,3 +30,11 @@ Probabilistic clinical trial patient selection engine over **`71,518` unique dia
 | **Weighted F1 Score** | **`0.7549`** | Balanced binary inclusion performance (`0.7590` binary AUC) |
 
 ---
+
+## 2. Uncertainty Calibration, ROC-AUC & Aequitas Fairness Audit
+
+| ROC-AUC Calibration (`0.8408`) | Uncertainty Intervals (`±1.96σ`) |
+| :---: | :---: |
+| ![ROC Curve](docs/images/roc_auc_calibration_curve.png) | ![Uncertainty](docs/images/epistemic_uncertainty_intervals.png) |
+| **TPR & FPR Across Race and Sex** | **Aequitas 80% Parity Disparity** |
+| ![Demographic Rates](docs/images/demographic_tpr_fpr_by_race_sex.png) | ![Aequitas](docs/images/aequitas_disparity_audit.png) |
