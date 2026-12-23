@@ -48,3 +48,10 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 pytest -v
 ```
+
+
+### Additional Empirical Telemetry
+
+![Predicted Mean Length-of-Stay (>=5d Inclusion Gate) vs. Observed Stay](docs/images/predicted_los_vs_observed_cohort_gate.png)
+
+![Variational Negative Log-Likelihood & MAE Convergence](docs/images/tfp_training_loss_and_mae.png)
